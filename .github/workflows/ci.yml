@@ -23,6 +23,11 @@ jobs:
     name: Perl ${{ matrix.perl-version }}
     steps:
       - uses: actions/checkout@v6
+
+      - name: Show Perl version
+        run: |
+          perl -V
+
       - name: Install authordeps
         run: |
           dzil authordeps --missing | cpanm --notest
